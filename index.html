@@ -5784,6 +5784,11 @@ async function loadMealLogs(){
     renderMealLogList(logs, byDate);
     if(typeof _initRmSlots==='function')_initRmSlots(logs);
     updateMealProgress(logs.length);
+    // 기록이 0끼면 인사 카드 자동 펼침 (한 번만)
+    if(logs.length===0){
+      const gc=document.getElementById('greetingCard');
+      if(gc&&!gc.open)gc.setAttribute('open','');
+    }
     const resetBtn=document.getElementById("mealLogResetBtn");
     // 전체 초기화 버튼 영구 숨김 (정책 변경 — UI 노출 중단, 함수는 보존)
     if(resetBtn)resetBtn.style.display="none";

@@ -2,7 +2,7 @@
    배포 시 CACHE_VERSION 만 올리면 activate 단계에서 구버전 캐시 자동 삭제.
    푸시는 비활성화 (카카오 브랜드 메시지 전환 예정) — early return 으로 차단. */
 
-const CACHE_VERSION = 'pickfood-v1.0.0';
+const CACHE_VERSION = 'pickfood-v1.0.2';
 const STATIC_CACHE = CACHE_VERSION + '-static';
 const API_CACHE    = CACHE_VERSION + '-api';
 
@@ -49,6 +49,20 @@ self.addEventListener('fetch', e => {
   if (url.pathname.startsWith('/api/')) {
     e.respondWith(
       fetch(e.request).catch(() => caches.match(e.request))
+    );
+    return;
+  }
+
+  // index.html: Network-first (항상 최신 버전)
+  if (url.pathname === '/' || url.pathname === '/index.html') {
+    e.respondWith(
+      fetch(e.request).then(res => {
+        if (res && res.ok) {
+          const clone = res.clone();
+          caches.open(STATIC_CACHE).then(cache => cache.put(e.request, clone)).catch(() => {});
+        }
+        return res;
+      }).catch(() => caches.match(e.request))
     );
     return;
   }

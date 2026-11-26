@@ -5,7 +5,7 @@
 
 /* ── 쿠팡 파트너스 과일 URL 생성 ────────────────── */
 function _fruitUrl(q) {
-  return `https://www.coupang.com/np/search?q=${encodeURIComponent(q)}&channel=user&partner=${_cfg.p}&subId=${_cfg.s}_fruit`;
+  return `https://www.coupang.com/np/search?q=${encodeURIComponent(q)}&channel=user&affiliate=${_cfg.p}&subId=${_cfg.s}_fruit`;
 }
 
 /* ── 과일 카드 클릭 카운팅 (서버 + localStorage) ─── */
